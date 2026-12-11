@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RUJIQ AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">R</div>
+            <h2>RUJIQ AI</h2>
+        </div>
+<button class="new-chat" onclick="clearChat()">
+    + New Chat
+</button>
+        
+          
+
+        <div class="sidebar-section">
+            <p class="section-label">YOUR AI ASSISTANT</p>
+            <p class="sidebar-info">Your ideas. Your intelligence.</p>
+        </div>
+
+        <div class="sidebar-bottom">
+            <span>Personal AI Assistant</span>
+            <span class="version">Version 1.0</span>
+        </div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <span class="online-dot"></span>
+            <span>RUJIQ AI Assistant</span>
+            <span class="status">Online</span>
+        </header>
+
+        <section class="chat-area">
+
+            <div class="welcome">
+                <div class="welcome-icon">✦</div>
+                <h1>Welcome to RUJIQ AI</h1>
+                <p>Your personal AI space. What would you like to explore today?</p>
+            </div>
+
+            <div class="quick-actions">
+                <button onclick="quickReply('study')">📚 Study</button>
+                <button onclick="quickReply('coding')">💻 Coding</button>
+                <button onclick="quickReply('upsc')">🎯 UPSC</button>
+                <button onclick="quickReply('ideas')">💡 Ideas</button>
+                <button onclick="rujiqaGreeting()">Meet RUJIQ AI</button>
+                <button onclick="rememberName()">Remember My Name</button>
+                <button onclick="checkSavedName()">Who Am I?</button>
+            </div>
+<div class="vault-section">
+    <h2>📚 My Knowledge Vault</h2>
+
+    <input
+        type="text"
+        id="vaultTitle"
+        placeholder="Note title..."
+    >
+
+    <textarea
+        id="vaultNote"
+        placeholder="Write your knowledge here..."
+    ></textarea>
+
+    <button onclick="saveVaultNote()">
+        Save Note
+    </button>
+
+    <input
+        type="text"
+        id="vaultSearch"
+        placeholder="Search saved notes..."
+        oninput="displayVaultNotes()"
+    >
+
+    <div id="vaultNotes"></div>
+</div>
+
+
+
+<div class="doctor-section">
+    <h2>🩺 Code Doctor</h2>
+    <p>Find errors and improve your code with AI.</p>
+
+    <select id="codeLanguage">
+        <option value="JavaScript">JavaScript</option>
+        <option value="Python">Python</option>
+        <option value="Java">Java</option>
+        <option value="C">C</option>
+        <option value="C++">C++</option>
+        <option value="HTML">HTML</option>
+        <option value="CSS">CSS</option>
+    </select>
+
+    <textarea
+        id="codeInput"
+        placeholder="Paste your code here..."
+    ></textarea>
+
+    <button onclick="runCodeDoctor()">
+        🩺 Debug My Code
+    </button>
+
+    <div id="doctorResult"></div>
+</div>
+
+
+<!-- MINI APP CREATOR -->
+<div class="mini-creator">
+    <h2>🚀 Mini App Creator</h2>
+    <p>Describe your idea and let Rujiq AI build it.</p>
+
+    <textarea
+        id="appPrompt"
+        placeholder="Example: Create a modern calculator with dark theme..."
+    ></textarea>
+
+    <button id="createAppBtn" onclick="createMiniApp()">
+        ✨ Generate My App
+    </button>
+
+    <p id="appCreatorStatus"></p>
+
+    <h3>Generated Code</h3>
+    <pre id="generatedAppCode">Your generated code will appear here...</pre>
+
+    <h3>Live Preview</h3>
+    <iframe
+        id="appPreview"
+        title="Mini App Preview"
+        sandbox="allow-scripts"
+        style="width:100%; height:400px; background:white; border:1px solid #475569; border-radius:12px;"
+    ></iframe>
+</div>
+
+
+
+
+            <div id="nameBox" class="name-box">
+                <input type="text" id="userNameInput"
+                    placeholder="Enter your name">
+                <button onclick="saveName()">Save Name</button>
+                <button onclick="checkSavedName()">Who Am I?</button>
+            </div>
+
+            <div id="chatHistory"></div>
+
+            <div id="answer" class="ai-typing-area"></div>
+        </section>
+
+        <footer class="input-area">
+            <div class="input-wrapper">
+                <input
+                    type="text"
+                    id="question"
+                    placeholder="Ask RUJIQ AI anything..."
+                    onkeydown="if(event.key==='Enter') askAI()">
+
+                <button id="sendBtn" onclick="askAI()">Send</button>
+                    Send ↑
+                </button>
+            </div>
+            <p class="footer-note">
+                RUJIQ AI can make mistakes. Verify important information.
+            </p>
+        </footer>
+
+    </main>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
