@@ -229,6 +229,12 @@ app.get("/style.css", (req, res) => {
 app.get("/script.js", (req, res) => {
     res.sendFile(path.join(__dirname, "script.js"));
 });
+
+const path = require("path");
+
+app.get("/", (req, res) => {
+    res.sendFile(path.join(__dirname, "index.html"));
+});
 // START SERVER
 const PORT = process.env.PORT || 3000;
 
