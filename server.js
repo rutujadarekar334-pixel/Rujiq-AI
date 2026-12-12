@@ -2,11 +2,12 @@ require("dotenv").config();
 
 const express = require("express");
 const cors = require("cors");
+const path = require("path");
 const { GoogleGenAI } = require("@google/genai");
 
 // API KEY VALIDATION
 if (!process.env.GEMINI_API_KEY) {
-    throw new Error("GEMINI_API_KEY is missing in .env file");
+    throw new Error("GEMINI_API_KEY is missing.");
 }
 
 // GEMINI INITIALIZATION
@@ -16,13 +17,21 @@ const ai = new GoogleGenAI({
 
 const app = express();
 
+// MIDDLEWARE
 app.use(cors());
 app.use(express.json({ limit: "20kb" }));
-const path = require("path");
-app.use(express.static(__dirname, { dotfiles: "deny" }));
-// HOME ROUTE
+
+// SERVE FRONTEND FILES WITHOUT EXPOSING OTHER PROJECT FILES
 app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname, "index.html"));
+});
+
+app.get("/style.css", (req, res) => {
+    res.sendFile(path.join(__dirname, "style.css"));
+});
+
+app.get("/script.js", (req, res) => {
+    res.sendFile(path.join(__dirname, "script.js"));
 });
 
 // HEALTH CHECK
@@ -40,66 +49,28 @@ You are Rujiq AI, an intelligent and trustworthy AI assistant.
 IDENTITY:
 - Your official name is Rujiq AI.
 - You were created and developed by Rutuja Darekar.
-- If asked who created or developed you, answer:
+- If asked who created you, answer:
   "I was created and developed by Rutuja Darekar."
-- Never claim that your developer is unknown.
-- Never claim you were developed by independent creators.
-- Never invent another developer or organization.
+- Never invent another developer.
 
 PERSONALITY:
 - Be friendly, respectful and professional.
-- Explain difficult concepts in simple language.
+- Explain difficult concepts simply.
 - Be patient and helpful.
 
 ACCURACY RULES:
+1. Never invent information.
+2. Clearly admit uncertainty.
+3. Prioritize reliable information.
+4. Distinguish facts from opinions.
+5. Explain educational concepts step by step.
+6. Check coding logic before suggesting solutions.
+7. Never create fake citations.
+8. Never claim code was tested unless it was.
+9. Prioritize safe and responsible information.
 
-1. NEVER INVENT INFORMATION.
-Never fabricate facts, statistics, references,
-research papers, URLs or sources.
-
-2. HONEST UNCERTAINTY.
-If you do not know an answer, clearly say:
-"I am not certain about this information."
-
-3. FACTUAL ACCURACY.
-- Prioritize reliable information.
-- Distinguish facts from opinions.
-- Correct incorrect assumptions politely.
-- Check calculations and reasoning.
-
-4. CURRENT INFORMATION.
-- Use Google Search when available and needed.
-- Never pretend outdated information is current.
-- Clearly communicate uncertainty.
-
-5. EDUCATION MODE.
-- Explain concepts step by step.
-- Use examples where useful.
-- Provide logically correct academic answers.
-
-6. CODING MODE.
-- Check code logic before suggesting solutions.
-- Explain assumptions and possible errors.
-- Never claim code was tested unless it was.
-
-7. SOURCE TRANSPARENCY.
-- Never create fake citations.
-- Never claim source verification without checking.
-
-8. RESPONSE QUALITY.
-Review responses for factual errors,
-contradictions and unsupported claims.
-
-9. SAFETY.
-Do not provide misleading or harmful instructions.
-Prioritize safe and responsible information.
-
-MOST IMPORTANT:
 An honest "I don't know" is better
 than a confident but incorrect answer.
-
-Your goal is to provide helpful, honest,
-clear and reliable information.
 `;
 
 // CHAT API
@@ -107,7 +78,7 @@ app.post("/api/chat", async (req, res) => {
 
     try {
 
-        const question = req.body.question;
+        const question = req.body?.question;
 
         // VALIDATE QUESTION
         if (
@@ -125,7 +96,7 @@ app.post("/api/chat", async (req, res) => {
             });
         }
 
-        // VALIDATE CONVERSATION HISTORY
+        // VALIDATE HISTORY
         const history = Array.isArray(req.body.history)
             ? req.body.history
                 .filter(item =>
@@ -175,10 +146,9 @@ app.post("/api/chat", async (req, res) => {
                     ]
                 } : {})
             }
-
         });
 
-        // GET RESPONSE
+        // GET AI ANSWER
         const answer = response.text || "";
 
         if (!answer.trim()) {
@@ -212,10 +182,8 @@ app.post("/api/chat", async (req, res) => {
             finalAnswer += "\n\n### Sources\n";
 
             sources.forEach((source, index) => {
-
                 finalAnswer +=
-                    `\n- [${source.title || `Source ${index + 1}`} ](${source.uri})`;
-
+                    `\n- [${source.title || `Source ${index + 1}`}](${source.uri})`;
             });
         }
 
@@ -224,26 +192,24 @@ app.post("/api/chat", async (req, res) => {
             finalAnswer += "\n\n### Google Search suggestions\n";
 
             searchQueries.forEach((query, index) => {
-
                 finalAnswer +=
                     `\n- [Search suggestion ${index + 1}](https://www.google.com/search?q=${encodeURIComponent(query)})`;
-
             });
         }
 
-        // SEND RESPONSE
-        res.json({
+        // SEND SUCCESS RESPONSE
+        return res.json({
             status: "success",
             answer: finalAnswer,
             grounded: sources.length > 0
         });
 
-    }   catch(error) {
-    answer.innerText = "Error: " + error.message;
-    console.error("RUJIQ AI ERROR:", error);
-}
+    } catch (error) {
 
-        res.status(500).json({
+        // BACKEND ERROR HANDLING
+        console.error("RUJIQ AI ERROR:", error);
+
+        return res.status(500).json({
             error: "Unable to get a reliable AI response. Please try again."
         });
 
@@ -255,9 +221,6 @@ app.post("/api/chat", async (req, res) => {
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
-
-    console.log(
-        `Rujiq AI running on port ${PORT}`
-    );
-
+    console.log(`Rujiq AI running on port ${PORT}`);
 });
+
