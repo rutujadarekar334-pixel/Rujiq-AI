@@ -168,9 +168,23 @@
                     placeholder="Ask RUJIQ AI anything..."
                     onkeydown="if(event.key==='Enter') askAI()">
 
-                <button id="sendBtn" onclick="askAI()">Send</button>
-                    Send ↑
-                </button>
+               <footer class="input-area">
+    <div class="input-wrapper">
+        <input
+            type="text"
+            id="question"
+            placeholder="Ask RUJIQ AI anything..."
+            onkeydown="if(event.key==='Enter') askAI()">
+
+        <button id="sendBtn" onclick="askAI()">
+            Send ↑
+        </button>
+    </div>
+
+    <p class="footer-note">
+        RUJIQ AI can make mistakes. Verify important information.
+    </p>
+</footer>
             </div>
             <p class="footer-note">
                 RUJIQ AI can make mistakes. Verify important information.
