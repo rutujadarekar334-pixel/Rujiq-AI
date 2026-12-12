@@ -80,7 +80,7 @@ localStorage.setItem(
          answer.innerText = "Idea mode ON! Let's create something unique.";
        }
     }
-    function rutujaGreeting() {
+    function rujiqGreeting() {
       let answer = 
       document.getElementById("answer");
       answer.innerText = 
