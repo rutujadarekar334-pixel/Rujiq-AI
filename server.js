@@ -18,7 +18,7 @@ const app = express();
 
 app.use(cors());
 app.use(express.json({ limit: "20kb" }));
-
+app.use(express.static(__dirname));
 // HOME ROUTE
 app.get("/", (req, res) => {
     res.send("Welcome to Rujiq AI Backend!");
