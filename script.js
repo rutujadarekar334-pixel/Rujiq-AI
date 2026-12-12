@@ -2,7 +2,8 @@ let conversationHistory = JSON.parse(
     localStorage.getItem("rutujaConversation") || "[]"
 );
  async function askAI() {
-     let question = document.getElementById("question").value.trim();
+    let questionInput = document.querySelector('footer.input-area input#question');
+let question = questionInput.value.trim();
     let answer = document.getElementById("answer");
 
     if (!question) {
@@ -10,8 +11,7 @@ let conversationHistory = JSON.parse(
         return;
     }
 
-    document.getElementById("question").value = "";
-
+   questionInput.value = "";
     answer.innerHTML = `
         <div class="typing-indicator">
             <span></span>
@@ -24,7 +24,7 @@ let conversationHistory = JSON.parse(
 sendBtn.disabled = true;
 sendBtn.innerText = "Thinking...";
     try {
-        const response = await fetch("http://localhost:3000/api/chat", {
+        const response = await fetch("http://api/chat", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -256,7 +256,7 @@ async function runCodeDoctor() {
     result.textContent = "🩺 Rujiq AI is analyzing your code...";
 
     try {
-        const response = await fetch("http://localhost:3000/api/chat", {
+        const response = await fetch("http://api/chat", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -316,7 +316,7 @@ async function createMiniApp() {
     preview.srcdoc = "";
 
     try {
-        const response = await fetch("http://localhost:3000/api/chat", {
+        const response = await fetch("http://api/chat", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
