@@ -238,12 +238,10 @@ app.post("/api/chat", async (req, res) => {
             grounded: sources.length > 0
         });
 
-    } catch (error) {
-
-        console.error(
-            "Rujiq AI Error:",
-            error.message
-        );
+    }   catch(error) {
+    answer.innerText = "Error: " + error.message;
+    console.error("RUJIQ AI ERROR:", error);
+}
 
         res.status(500).json({
             error: "Unable to get a reliable AI response. Please try again."
