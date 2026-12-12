@@ -21,7 +21,7 @@ const app = express();
 app.use(cors());
 app.use(express.json({ limit: "20kb" }));
 
-// SERVE FRONTEND FILES WITHOUT EXPOSING OTHER PROJECT FILES
+// SERVE FRONTEND FILES
 app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname, "index.html"));
 });
@@ -42,7 +42,7 @@ app.get("/api/health", (req, res) => {
     });
 });
 
-// ACCURACY AND TRUST SYSTEM
+// AI INSTRUCTIONS
 const accuracyInstructions = `
 You are Rujiq AI, an intelligent and trustworthy AI assistant.
 
@@ -69,15 +69,12 @@ ACCURACY RULES:
 8. Never claim code was tested unless it was.
 9. Prioritize safe and responsible information.
 
-An honest "I don't know" is better
-than a confident but incorrect answer.
+An honest "I don't know" is better than a confident but incorrect answer.
 `;
 
 // CHAT API
 app.post("/api/chat", async (req, res) => {
-
     try {
-
         const question = req.body?.question;
 
         // VALIDATE QUESTION
@@ -119,9 +116,8 @@ app.post("/api/chat", async (req, res) => {
             /\b(latest|today|current|recent|news|updates|price|2026|verify|fact check|source|reference)\b/i.test(question) ||
             /\b(aaj|atta|sadhya|navin|batmya)\b/i.test(question);
 
-        // GEMINI API REQUEST
+        // GEMINI REQUEST
         const response = await ai.models.generateContent({
-
             model: "gemini-3.5-flash-lite",
 
             contents: [
@@ -139,16 +135,14 @@ app.post("/api/chat", async (req, res) => {
                 temperature: 0.2,
 
                 ...(needsSearch ? {
-                    tools: [
-                        {
-                            googleSearch: {}
-                        }
-                    ]
+                    tools: [{
+                        googleSearch: {}
+                    }]
                 } : {})
             }
         });
 
-        // GET AI ANSWER
+        // GET ANSWER
         const answer = response.text || "";
 
         if (!answer.trim()) {
@@ -159,7 +153,6 @@ app.post("/api/chat", async (req, res) => {
         const metadata =
             response.candidates?.[0]?.groundingMetadata;
 
-        // UNIQUE SOURCES
         const sources = [
             ...new Map(
                 (metadata?.groundingChunks || [])
@@ -178,7 +171,6 @@ app.post("/api/chat", async (req, res) => {
         let finalAnswer = answer;
 
         if (sources.length > 0) {
-
             finalAnswer += "\n\n### Sources\n";
 
             sources.forEach((source, index) => {
@@ -188,7 +180,6 @@ app.post("/api/chat", async (req, res) => {
         }
 
         if (searchQueries.length > 0) {
-
             finalAnswer += "\n\n### Google Search suggestions\n";
 
             searchQueries.forEach((query, index) => {
@@ -197,7 +188,7 @@ app.post("/api/chat", async (req, res) => {
             });
         }
 
-        // SEND SUCCESS RESPONSE
+        // SUCCESS RESPONSE
         return res.json({
             status: "success",
             answer: finalAnswer,
@@ -205,40 +196,17 @@ app.post("/api/chat", async (req, res) => {
         });
 
     } catch (error) {
-
-        // BACKEND ERROR HANDLING
         console.error("RUJIQ AI ERROR:", error);
 
         return res.status(500).json({
             error: "Unable to get a reliable AI response. Please try again."
         });
-
     }
-
-});
-const path = require("path");
-
-app.get("/", (req, res) => {
-    res.sendFile(path.join(__dirname, "index.html"));
 });
 
-app.get("/style.css", (req, res) => {
-    res.sendFile(path.join(__dirname, "style.css"));
-});
-
-app.get("/script.js", (req, res) => {
-    res.sendFile(path.join(__dirname, "script.js"));
-});
-
-const path = require("path");
-
-app.get("/", (req, res) => {
-    res.sendFile(path.join(__dirname, "index.html"));
-});
 // START SERVER
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
     console.log(`Rujiq AI running on port ${PORT}`);
 });
-
