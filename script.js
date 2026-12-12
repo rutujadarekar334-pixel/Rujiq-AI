@@ -24,7 +24,7 @@ let question = questionInput.value.trim();
 sendBtn.disabled = true;
 sendBtn.innerText = "Thinking...";
     try {
-        const response = await fetch("http://api/chat", {
+        const response = await fetch("http://localhost:3000/api/chat", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -256,7 +256,7 @@ async function runCodeDoctor() {
     result.textContent = "🩺 Rujiq AI is analyzing your code...";
 
     try {
-        const response = await fetch("http://api/chat", {
+        const response = await fetch("http://localhost:3000/api/chat", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -316,7 +316,7 @@ async function createMiniApp() {
     preview.srcdoc = "";
 
     try {
-        const response = await fetch("http://api/chat", {
+        const response = await fetch("http://localhost:3000/api/chat", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
